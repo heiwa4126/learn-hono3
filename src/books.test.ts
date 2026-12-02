@@ -1,3 +1,4 @@
+/// <reference types="bun-types" />
 import { describe, expect, test } from "bun:test";
 import { testClient } from "hono/testing";
 import app, { type AppType } from "./books";
@@ -44,14 +45,14 @@ describe("books app", () => {
 		const res2 = await c2.$get({ param: { id: "abc" } });
 		expect(res2.status).toEqual(400);
 		expect(getZErrMsg((await res2.json()) as unknown as ZodErrorResponse)).toEqual(
-			"Invalid input: expected number, received NaN",
+			"Invalid input: expected number, received NaN"
 		);
 
 		// get index with negative number ID
 		const res3 = await c2.$get({ param: { id: "-1000" } });
 		expect(res3.status).toEqual(400);
 		expect(getZErrMsg((await res3.json()) as unknown as ZodErrorResponse)).toEqual(
-			"Too small: expected number to be >=0",
+			"Too small: expected number to be >=0"
 		);
 	});
 });

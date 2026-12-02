@@ -11,7 +11,7 @@ const route = app.post(
 	(c) => {
 		const { title, body } = c.req.valid("form");
 		return c.json({ ok: true, message: "Created!", title, body }, 201);
-	},
+	}
 );
 
 export type AppType = typeof route;

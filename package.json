@@ -4,9 +4,10 @@
 	"scripts": {
 		"dev": "bun run --hot src/index.ts",
 		"preinstall": "bun audit",
-		"format": "oxfmt",
-		"lint": "oxlint",
-		"check": "oxfmt && oxlint --fix",
+		"format": "bun fmt",
+		"lint": "bun check --no-script",
+		"check": "bun fmt && bun check --no-script",
+		"lint-tsc": "tsc --noEmit",
 		"build": "bun build ./src/index.ts --minify --outfile ./dist/hono3.js",
 		"start": "bun run ./dist/hono3.js",
 		"compile": "bun build --compile ./src/index.ts --outfile ./dist/hono3",

@@ -1,3 +1,4 @@
+/// <reference types="bun-types" />
 import { describe, expect, test } from "bun:test";
 import app from "./rpc";
 
@@ -10,16 +11,16 @@ describe("rpc app", () => {
 		const res = await app.request("/posts", {
 			method: "POST",
 			headers: {
-				"Content-Type": "application/x-www-form-urlencoded",
+				"Content-Type": "application/x-www-form-urlencoded"
 			},
-			body: new URLSearchParams({ title, body }),
+			body: new URLSearchParams({ title, body })
 		});
 		expect(res.status).toEqual(201);
 		expect(await res.json()).toEqual({
 			ok: true,
 			message: "Created!",
 			title,
-			body,
+			body
 		});
 	});
 });
